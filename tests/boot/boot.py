@@ -28,9 +28,9 @@ def boot(engine: str, probe: bool) -> bool:
     with tempfile.TemporaryDirectory() as temp:
         work = pathlib.Path(temp)
         shutil.copytree(ROOT / ".engines" / engine / "klippy", work / "klippy")
-        extras = work / "klippy" / ("plugins" if engine == "kalico" else "extras")
-        shutil.copytree(ROOT / "dwin_display", extras / "dwin_display")
-        shutil.copy(HERE / "dwin_check.py", extras)
+        subprocess.run([ROOT / "install.sh", work], check=True)
+        folder = "plugins" if engine == "kalico" else "extras"
+        shutil.copy(HERE / "dwin_check.py", work / "klippy" / folder)
         (work / "printer.cfg").write_text(config(engine, probe, work))
         (work / "empty.gcode").write_text("")
         entry = ["-m", "klippy"] if engine == "kalico" else ["klippy/klippy.py"]
