@@ -6,6 +6,7 @@ FIRMWARE_RESTART and SAVE_CONFIG end it (Restart), and the caller starts
 another on the same panel.
 """
 import ast
+import contextlib
 import logging
 import os
 import shlex
@@ -355,7 +356,7 @@ class World:
     hand the same dict to the next one."""
 
     def __init__(self, panel, saved_variables=None, knob_firmware=True, reactor=None,
-                 probe=True):
+                 probe=True, stock=False):
         self.panel = panel
         self.reactor = reactor or Reactor()
         self.printer = Printer(
@@ -365,8 +366,9 @@ class World:
         self.mcu = self.printer.objects["mcu"]
         self.mcu.knob_firmware = knob_firmware
         self.reactor.on_pause = lambda: self.mcu.receive(HANDSHAKE_REPLY)
-        self.display = fakes.dwin_display.load_config(
-            fakes.FakeConfig(self.printer, fakes.KNOB))
+        with fakes.stock_klipper() if stock else contextlib.nullcontext():
+            self.display = fakes.dwin_display.load_config(
+                fakes.FakeConfig(self.printer, fakes.KNOB))
         self.mcu.configure()
         self.printer.handlers["klippy:ready"]()
         self.reactor.register_timer(self.printer.step, self.reactor.now)

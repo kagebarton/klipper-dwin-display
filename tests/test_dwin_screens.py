@@ -279,6 +279,7 @@ PAGES = {
     "mesh_probing": (mesh_probing, "mesh_probing"),
     "mesh_result": (mesh_result, "mesh_result"),
     "mesh_result_also": (mesh_result_also, "mesh_result"),
+    "mesh_result_klipper": (mesh_result, "mesh_result"),
     "mesh_failed": (mesh_failed, "mesh_failed"),
     "control": (control, "control"),
     "temp": (temp, "temp"),
@@ -293,7 +294,11 @@ PAGES = {
     "tune_result": (tune_result, "tune_result"),
     "tune_failed": (tune_failed, "tune_failed"),
 }
-WORLDS = {"halted_old_firmware": dict(knob_firmware=False), "level_no_probe": dict(probe=False)}
+WORLDS = {
+    "halted_old_firmware": dict(knob_firmware=False),
+    "level_no_probe": dict(probe=False),
+    "mesh_result_klipper": dict(stock=True),
+}
 
 
 def two_views(page, view):

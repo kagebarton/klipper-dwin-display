@@ -29,6 +29,14 @@ def load_package():
 dwin_display = load_package()
 from dwin_display import link  # noqa: E402
 
+# The fake printer runs Kalico (state.save_restarts).
+sys.modules.setdefault('klippy', types.SimpleNamespace(APP_NAME='Kalico'))
+
+
+def stock_klipper():
+    """A patcher: the engine is stock Klipper, which has no `klippy` package."""
+    return mock.patch.dict(sys.modules, {'klippy': None})
+
 
 class CommandError(Exception):
     pass

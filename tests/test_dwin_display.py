@@ -23,6 +23,7 @@ from dwin_fakes import (
     CLOCKWISE, COUNTER_CLOCKWISE, KNOB, CommandError, ConfigError, FakeButtons, FakeConfig,
     FakeGcode, FakeMcu, FakeMutex, FakeObject, FakePins, FakePrinter, FakeProbe, FakeReactor, FakeScrews,
     FakeSdcard, FakeSocket, WouldBlock, dwin_display, idle_objects, load_klippy, screw_results,
+    stock_klipper,
 )
 from dwin_display import (
     actions, info, link, menu, mesh, screen, screens, state, tram, tune, ui,
@@ -3147,6 +3148,27 @@ class MeshDisplayTests(KnobCase):
         self.printer.reactor.run_callbacks()
         self.assertEqual(self.gcode.scripts, ['G29'])
         self.assertEqual(self.display._page, 'level')
+
+    def test_on_stock_klipper_it_asks_to_restart_with_cancel_selected(self):
+        with stock_klipper():
+            self.setUp()
+        self.start()
+        texts = self.finish()
+        self.assertIn('Save and restart?', texts)
+        self.assertNotIn('Save mesh?', texts)
+        self.press()                                  # Cancel, as selected
+        self.printer.reactor.run_callbacks()
+        self.assertEqual(self.gcode.scripts, ['G29'])
+        self.assertEqual(self.display._page, 'level')
+
+    def test_on_stock_klipper_confirm_saves(self):
+        with stock_klipper():
+            self.setUp()
+        self.start()
+        self.finish()
+        self.spin((3,) + COUNTER_CLOCKWISE)
+        self.save()
+        self.assertEqual(self.gcode.scripts, ['G29', 'SAVE_CONFIG RESTART=0'])
 
     def test_a_failed_save_says_why(self):
         self.gcode.fail['SAVE_CONFIG RESTART=0'] = CommandError('Unable to write config file')

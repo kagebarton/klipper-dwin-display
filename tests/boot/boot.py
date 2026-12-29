@@ -41,7 +41,9 @@ def boot(engine: str, probe: bool) -> bool:
             cwd=work, timeout=120)
         # Missing if klippy did not get as far as logging: it said why itself.
         log = (work / "klippy.log").read_text() if (work / "klippy.log").exists() else ""
-    ok = result.returncode == 0 and "dwin_check: ok" in log
+    # Only stock Klipper restarts to save a mesh.
+    restarts = "dwin_check: save restarts: %s" % (engine == "klipper")
+    ok = result.returncode == 0 and "dwin_check: ok" in log and restarts in log
     print("%s, %s: %s" % (engine, "probe" if probe else "no probe", "ok" if ok else "FAILED"))
     print("".join(
         line + "\n" for line in log.splitlines()

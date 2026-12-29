@@ -108,7 +108,8 @@ with `[save_variables]`.
 | `[save_variables]` | saved screen settings |
 
 Without a probe, "Z off" shows the babystep alone. On stock Klipper, saving a
-mesh restarts Klipper, as `SAVE_CONFIG` always does there.
+mesh restarts Klipper, as `SAVE_CONFIG` always does there, so the screen asks
+"Save and restart?" with Cancel selected.
 
 ## Development
 

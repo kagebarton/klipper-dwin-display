@@ -51,6 +51,7 @@ class DwinCheck:
                     model.value_of(item.key, snap)
 
         self._check_commands(limits)
+        logging.info("dwin_check: save restarts: %s", display._ui.save_restarts)
         logging.info(
             "dwin_check: probe menus: tramming %s, mesh %s; mpc %s",
             bool(limits["tram"]), limits["mesh"], limits["mpc"])
