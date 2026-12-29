@@ -367,6 +367,25 @@ class MainMenuTests(unittest.TestCase):
         self.assertLess(len(self.draw()), 1500)
 
 
+class NoProbeTests(unittest.TestCase):
+    def setUp(self):
+        self.printer = FakePrinter()
+        self.printer.objects.update(idle_objects())
+        del self.printer.objects['probe'], self.printer.objects['dockable_probe']
+
+    def test_the_z_offset_is_the_babystep_alone(self):
+        self.printer.objects['gcode_move'].status['homing_origin'] = (0.0, 0.0, -0.04, 0.0)
+        snap = state.read(self.printer, 0.0, state.LastM73())
+        self.assertEqual(snap['z_offset'], -0.04)
+
+    def test_what_needs_a_probe_is_not_offered(self):
+        limits = state.limits(self.printer, 0.0)
+        self.assertIsNone(limits['tram'])
+        self.assertFalse(limits['mesh'])
+        level = screens.build_menu(menu.LEVEL, limits, lambda: [])
+        self.assertEqual(captions(level), ['Back', 'Babystep Z'])
+
+
 class StateTests(unittest.TestCase):
     def read(self, probe_z=2.85, shutdown=False, **status):
         printer = FakePrinter()

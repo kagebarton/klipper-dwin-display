@@ -354,11 +354,14 @@ class World:
     """One klippy run with the screen on it. `saved_variables` outlives it, so
     hand the same dict to the next one."""
 
-    def __init__(self, panel, saved_variables=None, knob_firmware=True, reactor=None):
+    def __init__(self, panel, saved_variables=None, knob_firmware=True, reactor=None,
+                 probe=True):
         self.panel = panel
         self.reactor = reactor or Reactor()
         self.printer = Printer(
             {} if saved_variables is None else saved_variables, self.reactor)
+        if not probe:
+            del self.printer.objects["probe"], self.printer.objects["dockable_probe"]
         self.mcu = self.printer.objects["mcu"]
         self.mcu.knob_firmware = knob_firmware
         self.reactor.on_pause = lambda: self.mcu.receive(HANDSHAKE_REPLY)

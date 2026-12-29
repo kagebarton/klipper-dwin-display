@@ -268,6 +268,7 @@ PAGES = {
     "tune": (tune, "tune"),
     "confirm_stop": (confirm_stop, "confirm_stop"),
     "level": (level, "level"),
+    "level_no_probe": (level, "level"),
     "tramming": (tramming, "tramming"),
     "confirm_tram": (confirm_tram, "confirm_tram"),
     "tram_probing": (tram_probing, "tram_probing"),
@@ -292,7 +293,7 @@ PAGES = {
     "tune_result": (tune_result, "tune_result"),
     "tune_failed": (tune_failed, "tune_failed"),
 }
-WORLDS = {"halted_old_firmware": dict(knob_firmware=False)}
+WORLDS = {"halted_old_firmware": dict(knob_firmware=False), "level_no_probe": dict(probe=False)}
 
 
 def two_views(page, view):
