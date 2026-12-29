@@ -30,6 +30,16 @@ patches are made for those; another version may need them adjusted.
 
 ## Install
 
+The module needs Python 3.7 or later in the environment Klipper runs in. Check
+with (the path is where Klipper's install scripts put it):
+
+```sh
+~/klippy-env/bin/python --version
+```
+
+Klipper v0.14.0's `install-debian.sh` and `install-octopi.sh` make a Python 2
+environment, which cannot load it.
+
 On the machine that runs Klipper:
 
 ```sh
