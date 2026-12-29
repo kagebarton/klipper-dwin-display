@@ -1,11 +1,11 @@
 """Unit tests for the dwin_display Klipper extra (DWIN screen on the Aquila).
 
-The package lives in app/src/main/klipper_dwin_display/dwin_display/ and a
-build copies it into klippy/extras/ for both engines. It is loaded here as a
-package, since its modules import each other relatively.
+The package lives in dwin_display/ and is installed into klippy, for either
+engine. It is loaded here as a package, since its modules import each other
+relatively.
 
-Run from the repository root:
-    python3 -m unittest discover -s app/src/test/python -v
+Run from the repository root, after tests/fetch_engines.sh:
+    python3 -m unittest discover -s tests -v
 """
 import logging
 import os

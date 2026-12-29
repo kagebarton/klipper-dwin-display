@@ -1,5 +1,5 @@
 """A fake printer, MCU and pins for the dwin_display extra, shared by its unit
-tests and the virtual screen (docs/dev/pc-harness/dwin-screen/).
+tests and the virtual screen (virtual-screen/).
 
 Importing this loads the package, once, as `dwin_display`: a second load would
 give the two users separate copies of its modules.
@@ -10,8 +10,10 @@ import sys
 import types
 from unittest import mock
 
-PACKAGE = os.path.join(
-    os.path.dirname(__file__), '..', '..', 'main', 'klipper_dwin_display', 'dwin_display')
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+PACKAGE = os.path.join(ROOT, 'dwin_display')
+# Checkouts of both engines at the tags in engines.env: tests/fetch_engines.sh.
+ENGINES = os.path.join(ROOT, '.engines')
 
 
 def load_package():
@@ -332,7 +334,7 @@ def load_klippy(engine, *path):
     state machine, pins.py for its real pin parser."""
     spec = importlib.util.spec_from_file_location(
         os.path.splitext(path[-1])[0] + '_' + engine,
-        os.path.join(os.path.dirname(__file__), '..', '..', 'main', engine, 'klippy', *path))
+        os.path.join(ENGINES, engine, 'klippy', *path))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes the redesign's font: DejaVu Sans Mono in the panel's ten cell sizes.
 
-    python3 docs/dev/pc-harness/dwin-screen/assets/font.py --original ORIGINAL
+    python3 virtual-screen/assets/font.py --original ORIGINAL
 
 ORIGINAL is the panel's own 0T5UIC1.HZK: in MriscocProUI, `display assets/
 Aquila Display Firmware/DWIN Font (Original)/0T5UIC1.HZK`.
@@ -15,8 +15,8 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../.."))
-OUTPUT = os.path.join(ROOT, "firmware/dwin-set/DWIN_SET/0T5UIC1.HZK")
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
+OUTPUT = os.path.join(ROOT, "DWIN_SET/0T5UIC1.HZK")
 TYPEFACE = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 # Cell widths of fonts 0-9; each cell is twice as high as wide.
 WIDTHS = (6, 8, 10, 12, 14, 16, 20, 24, 28, 32)

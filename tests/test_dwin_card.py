@@ -1,6 +1,6 @@
-"""The redesign's display card, firmware/dwin-set/DWIN_SET/: what is flashed
-into the DWIN panel. Its generators are in
-docs/dev/pc-harness/dwin-screen/assets/ and do not run here. Needs Pillow.
+"""The redesign's display card, DWIN_SET/: what is flashed into the DWIN
+panel. Its generators are in virtual-screen/assets/ and do not run here.
+Needs Pillow.
 
 What the files must keep from the Voxelab Red card they restyle is pinned
 here, so these tests do not need that card.
@@ -14,11 +14,11 @@ import unittest
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
-sys.path.insert(0, os.path.join(ROOT, "docs", "dev", "pc-harness", "dwin-screen"))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "virtual-screen"))
 import panel  # noqa: E402
 
-CARD = os.path.join(ROOT, "firmware", "dwin-set", "DWIN_SET")
+CARD = os.path.join(ROOT, "DWIN_SET")
 
 # The font file: ten cell sizes of 128 glyphs, then fonts we have no glyphs for.
 FONT_LENGTH = 392769

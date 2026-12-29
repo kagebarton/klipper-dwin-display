@@ -1,10 +1,10 @@
 """The DWIN screen's pages as pictures. Each is drawn by the real module on the
-virtual screen (docs/dev/pc-harness/dwin-screen/), reached with the knob, and
+virtual screen (virtual-screen/), reached with the knob, and
 compared with its PNG in dwin_screens/. Needs Pillow.
 
 After a change of looks, check the images a failure writes, then rewrite the
 PNGs:
-    DWIN_SCREENS_WRITE=1 python3 -m unittest discover -s app/src/test/python -p test_dwin_screens.py
+    DWIN_SCREENS_WRITE=1 python3 -m unittest discover -s tests -p test_dwin_screens.py
 """
 import os
 import sys
@@ -14,13 +14,13 @@ import unittest
 from PIL import Image, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
-sys.path.insert(0, os.path.join(ROOT, "docs", "dev", "pc-harness", "dwin-screen"))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "virtual-screen"))
 import panel  # noqa: E402
 import pretend  # noqa: E402
 from dwin_display import screen, screens  # noqa: E402
 
-CARD = os.path.join(ROOT, "firmware", "dwin-set", "DWIN_SET")
+CARD = os.path.join(ROOT, "DWIN_SET")
 PICTURES = os.path.join(HERE, "dwin_screens")
 WRITE = os.environ.get("DWIN_SCREENS_WRITE") == "1"
 # Per colour channel: what two JPEG decoders may differ by.

@@ -2,9 +2,9 @@
 """The virtual screen in a browser: the DWIN screen's module from this checkout,
 against a pretend printer.
 
-    python3 docs/dev/pc-harness/dwin-screen/serve.py
+    python3 virtual-screen/serve.py
 
-then open http://localhost:8272. Needs Pillow. The module is read at the start:
+then open http://localhost:8272. Needs Pillow and tests/fetch_engines.sh. The module is read at the start:
 restart this after changing it. The G-code the screen sends is printed here.
 """
 import argparse
@@ -20,7 +20,7 @@ import panel
 import pretend
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CARD = os.path.normpath(os.path.join(HERE, "../../../../firmware/dwin-set/DWIN_SET"))
+CARD = os.path.normpath(os.path.join(HERE, "../DWIN_SET"))
 KNOB_INPUTS = ("cw", "ccw", "press", "release")
 SCENES = ("idle", "printing", "paused", "halted", "probe-fails")
 # Long enough for a new klippy run to greet the screen, before a scene is set.

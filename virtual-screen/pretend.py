@@ -13,9 +13,7 @@ import sys
 import types
 from unittest import mock
 
-TESTS = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "app", "src", "test",
-    "python")
+TESTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests")
 sys.path.insert(0, os.path.normpath(TESTS))
 import dwin_fakes as fakes  # noqa: E402
 from dwin_display import info, tune  # noqa: E402

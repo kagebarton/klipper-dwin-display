@@ -2,10 +2,10 @@
 """Counts the bytes the screen module sends to the panel: per tick, per knob
 detent and per whole page, on the pretend printer.
 
-    python3 -B docs/dev/pc-harness/dwin-screen/tickbytes.py TREE
+    python3 -B virtual-screen/tickbytes.py TREE
 
-TREE is a checkout to measure, this one or an older commit's files (git archive
-of app/src, docs/dev/pc-harness and firmware/dwin-set).
+TREE is a checkout to measure, this one or an older commit's files (git
+archive), with .engines/ copied or linked into it.
 """
 import argparse
 import logging
@@ -15,11 +15,11 @@ import sys
 parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
 parser.add_argument("tree")
 TREE = parser.parse_args().tree
-sys.path.insert(0, os.path.join(TREE, "docs", "dev", "pc-harness", "dwin-screen"))
+sys.path.insert(0, os.path.join(TREE, "virtual-screen"))
 import panel  # noqa: E402
 import pretend  # noqa: E402
 
-CARD = panel.Panel(os.path.join(TREE, "firmware", "dwin-set", "DWIN_SET"))
+CARD = panel.Panel(os.path.join(TREE, "DWIN_SET"))
 
 
 def world(scene: str | None = None) -> pretend.World:

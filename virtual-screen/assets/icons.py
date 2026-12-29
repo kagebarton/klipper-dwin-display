@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes the redesign's icon library, 9.ICO.
 
-    python3 docs/dev/pc-harness/dwin-screen/assets/icons.py --pack PACK
+    python3 virtual-screen/assets/icons.py --pack PACK
 
 PACK is the Voxelab Red 9.ICO: in MriscocProUI, `display assets/Aquila Display
 Firmware/Firmware Sets/DWIN_SET (Voxelab Red)/9.ICO`.
@@ -22,8 +22,8 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import panel  # noqa: E402
 
-ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../.."))
-OUTPUT = os.path.join(ROOT, "firmware/dwin-set/DWIN_SET/9.ICO")
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
+OUTPUT = os.path.join(ROOT, "DWIN_SET/9.ICO")
 
 QUALITY = 92
 
