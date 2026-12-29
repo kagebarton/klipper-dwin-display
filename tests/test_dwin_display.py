@@ -3592,6 +3592,24 @@ class TramMathTests(unittest.TestCase):
                 tram.evaluate(results, 0.05)
 
 
+class KlipperMcu(FakeMcu):
+    """Klipper's way of subscribing to a response, which takes its format."""
+
+    def register_serial_response(self, callback, msgformat, oid):
+        self.responses[msgformat] = callback
+
+
+class ResponseRegistrationTests(unittest.TestCase):
+    def test_each_engine_hears_the_screen_its_own_way(self):
+        for mcu_class, key in ((FakeMcu, 'dwin_received'),
+                               (KlipperMcu, 'dwin_received oid=%c data=%*s')):
+            with self.subTest(key):
+                printer = FakePrinter()
+                mcu = mcu_class(printer.reactor)
+                link.Link(printer, mcu, 115200)
+                self.assertEqual(list(mcu.responses), [key])
+
+
 class TramScriptTests(unittest.TestCase):
     def test_the_wizard_clears_the_mesh_then_probes(self):
         self.assertEqual(actions.script(menu.Effect('tram')).split('\n'),
@@ -3602,14 +3620,19 @@ class TramScriptTests(unittest.TestCase):
                          ['BED_MESH_CLEAR', 'G28', 'SCREWS_TILT_CALCULATE'])
 
     def test_a_paper_test_move_goes_up_across_and_down_in_a_saved_state(self):
-        text = actions.script(menu.Effect('tram_move', (34.5, 32.0)))
+        text = actions.script(menu.Effect('tram_move', (34.5, 32.0)), dock=True)
         self.assertEqual(text.split('\n'), [
             'BED_MESH_CLEAR', 'DETACH_PROBE', 'SAVE_GCODE_STATE NAME=dwin_move', 'G90',
             'G1 Z5 F300', 'G1 X34.5 Y32.0 F5000', 'G1 Z0 F300',
             'RESTORE_GCODE_STATE NAME=dwin_move'])
         self.assertEqual(
-            actions.script(menu.Effect('tram_move', (34.5, 32.0)), homed=False).split('\n')[:4],
+            actions.script(
+                menu.Effect('tram_move', (34.5, 32.0)), homed=False, dock=True).split('\n')[:4],
             ['BED_MESH_CLEAR', 'G28', 'DETACH_PROBE', 'SAVE_GCODE_STATE NAME=dwin_move'])
+
+    def test_only_a_dockable_probe_is_detached(self):
+        lines = actions.script(menu.Effect('tram_move', (34.5, 32.0))).split('\n')
+        self.assertEqual(lines[:2], ['BED_MESH_CLEAR', 'SAVE_GCODE_STATE NAME=dwin_move'])
 
     def test_a_move_rises_to_the_clearance_but_never_descends_before_the_xy(self):
         def lines(z, **kw):
@@ -3686,6 +3709,11 @@ class TramRunnerTests(unittest.TestCase):
         self.assertEqual(self.gcode.scripts, [])
         self.assertEqual(self.reports, [(None, actions.DROPPED)])
         self.assertEqual(self.notices, [])
+
+    def test_a_probe_that_does_not_dock_is_not_detached(self):
+        del self.printer.objects['dockable_probe']
+        self.run_effect('tram_move', (34.5, 32.0))
+        self.assertNotIn('DETACH_PROBE', self.gcode.scripts[0])
 
     def test_a_move_starts_from_the_toolheads_height(self):
         self.printer.objects['toolhead'].status['position'] = (50.0, 60.0, 12.5, 0.0)

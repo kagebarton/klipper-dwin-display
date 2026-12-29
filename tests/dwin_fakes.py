@@ -214,6 +214,8 @@ def idle_objects():
             axis_minimum=(0.0, 0.0, -2.0, 0.0), axis_maximum=(220.0, 220.0, 250.0, 0.0)),
         'motion_report': FakeObject(live_position=(0.0, 0.0, 0.0, 0.0)),
         'probe': FakeProbe(2.85),
+        # The Aquila's probe is one.
+        'dockable_probe': object(),
         'heaters': FakeHeaters(),
         'virtual_sdcard': FakeSdcard(),
         'screws_tilt_adjust': FakeScrews(),

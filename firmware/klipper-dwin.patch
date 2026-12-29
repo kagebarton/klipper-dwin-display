@@ -1,0 +1,29 @@
+--- a/src/stm32/Kconfig
++++ b/src/stm32/Kconfig
+@@ -273,6 +273,16 @@ config STM32F103GD_DISABLE_SWD
+         and PA14 pins from being available. Selecting this option
+         disables SWD at startup and thus makes these pins available.
+ 
++config WANT_DWIN_UART
++    bool "DWIN screen passthrough on USART3 (PB11/PB10)"
++    depends on MACH_STM32F1 && LOW_LEVEL_OPTIONS && !STM32_SERIAL_USART3
++    default n
++    help
++        Drive a DWIN (Ender-3 V2 class) screen on USART3 from the host.
++        The MCU only forwards bytes: the host builds the screen frames
++        and sends them with dwin_write. Used by the dwin_display host
++        module.
++
+ config STM32_DFU_ROM_ADDRESS
+     hex
+     default 0 if !USB
+--- a/src/stm32/Makefile
++++ b/src/stm32/Makefile
+@@ -88,6 +88,7 @@ src-$(CONFIG_CANSERIAL) += $(canbus-src-y) generic/canbus.c stm32/chipid.c
+ src-$(CONFIG_USBCANBUS) += $(usb-src-y) $(canbus-src-y)
+ src-$(CONFIG_USBCANBUS) += stm32/chipid.c generic/usb_canbus.c
+ src-$(CONFIG_WANT_HARD_PWM) += stm32/hard_pwm.c
++src-$(CONFIG_WANT_DWIN_UART) += stm32/dwin_uart.c
+ src-$(CONFIG_HAVE_GPIO_SDIO) += stm32/sdio.c
+ 
+ # Binary output file rules

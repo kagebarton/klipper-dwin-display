@@ -20,20 +20,31 @@ jobs:
 
       - run: python3 -m unittest discover -s tests -v
 
-  firmware:
+  # Build the firmware, then start the engine's klippy with the screen module
+  # against that build.
+  engine:
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        engine: [kalico]
+        engine: [klipper, kalico]
     steps:
       - uses: actions/checkout@v4
 
-      - name: ARM toolchain
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # libffi-dev: the engines' requirements build cffi from source.
+      - name: ARM toolchain and libraries
         run: |
           sudo apt-get update
-          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi
+          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi libffi-dev
 
       - run: tests/fetch_engines.sh
 
       - run: firmware/build.sh ${{ matrix.engine }}
+
+      - run: python3 -m pip install -r .engines/${{ matrix.engine }}/scripts/klippy-requirements.txt
+
+      - run: python3 tests/boot/boot.py ${{ matrix.engine }}
