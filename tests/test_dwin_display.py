@@ -5103,12 +5103,15 @@ class InfoLinesTests(InfoCase):
         self.socket.address = OSError(101, 'Network is unreachable')
         self.assertEqual(self.lines()[7], 'Address ---')
 
-    def test_no_marker_or_no_number_in_it_shows_dashes(self):
+    def test_no_number_in_the_marker_shows_dashes(self):
         with open(self.marker, 'w') as f:
             f.write('something else')
         self.assertEqual(self.lines()[2], 'KlipPocket ---')
+
+    def test_outside_the_app_its_lines_are_left_out(self):
         os.remove(self.marker)
-        self.assertEqual(self.lines()[2], 'KlipPocket ---')
+        self.assertEqual([line.split()[0] for line in self.lines()], [
+            'Firmware', 'MCU', 'Bed', 'Link', 'Retransmit', 'Invalid', 'Address'])
 
 
 class InfoMarkerTests(unittest.TestCase):
