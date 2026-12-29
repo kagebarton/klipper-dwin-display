@@ -13,9 +13,12 @@ ENGINE_DIR="${1:-$HOME/klipper}"
 
 # Kalico takes outside modules in plugins/, which git ignores. Klipper has only
 # extras/, where git has to be told to overlook the link, or the update manager
-# calls the checkout dirty.
-folder=extras
-[ -d "$ENGINE_DIR/klippy/plugins" ] && folder=plugins
+# calls the checkout dirty. The file, not the folder: a checkout switched from
+# Kalico to Klipper can keep an untracked plugins/.
+folder=extras other=plugins
+if [ -f "$ENGINE_DIR/klippy/plugins/__init__.py" ]; then
+    folder=plugins other=extras
+fi
 target="$ENGINE_DIR/klippy/$folder/dwin_display"
 
 if [ -e "$target" ] && [ ! -L "$target" ]; then
@@ -23,6 +26,11 @@ if [ -e "$target" ] && [ ! -L "$target" ]; then
     exit 1
 fi
 ln -sfn "$ROOT/dwin_display" "$target"
+# A link left from the other engine: Kalico refuses a module in both folders.
+stale="$ENGINE_DIR/klippy/$other/dwin_display"
+if [ -L "$stale" ]; then
+    rm "$stale"
+fi
 
 exclude="$ENGINE_DIR/.git/info/exclude"
 if [ "$folder" = extras ] && [ -f "$exclude" ]; then
